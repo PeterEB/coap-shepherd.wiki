@@ -111,11 +111,12 @@ CoapNode is the class to create software endpoints of the remote Client Devices 
 * [cnode.pingReq()](#API_pingReq)
 * [cnode.dump()](#API_dump)
 
-*************************************************
+********************************************
 ## CoapShepherd Class
 Server configuration is read from file `config.js` in the `lib` folder of this module.  
 
 <a name="API_start"></a>
+<br />
 ### cserver.start([callback])
 Start the cserver.  
 
@@ -135,8 +136,9 @@ cserver.start(function (err) {
 });
 ```
 
-*************************************************
 <a name="API_stop"></a>
+<br />
+********************************************
 ### cserver.stop([callback])
 Stop the cserver.
 
@@ -156,8 +158,9 @@ cserver.stop(function (err) {
 });
 ```
 
-*************************************************
 <a name="API_reset"></a>
+<br />
+********************************************
 ### cserver.reset([callback])
 Reset the cserver.
 
@@ -178,8 +181,9 @@ cserver.reset(function (err) {
 });
 ```
 
-*************************************************
 <a name="API_permitJoin"></a>
+<br />
+********************************************
 ### cserver.permitJoin(time)
 Allow or disallow devices to join the network.  
 
@@ -197,8 +201,9 @@ Allow or disallow devices to join the network.
 cserver.permitJoin(300); 
 ```
 
-*************************************************
 <a name="API_list"></a>
+<br />
+********************************************
 ### cserver.list()
 List records of the registered Client Devices.
 
@@ -246,8 +251,9 @@ console.log(cserver.list());
 */
 ```
 
-*************************************************
 <a name="API_find"></a>
+<br />
+********************************************
 ### cserver.find(clientName)
 Find a registered Client Device (cnode) on cserver.  
 
@@ -269,8 +275,9 @@ if (cnode) {
 }
 ```
 
-*************************************************
 <a name="API_remove"></a>
+<br />
+********************************************
 ### cserver.remove(clientName[, callback])
 Deregister and remove a cnode from cserver.  
 
@@ -288,8 +295,10 @@ Deregister and remove a cnode from cserver.
 ```js
 cserver.remove('foo_name');
 ```
-*************************************************
+
 <a name="API_announce"></a>
+<br />
+********************************************
 ### cserver.announce(msg[, callback])
 The cserver can use this method to announce(/broadcast) any message to all Client Devices.  
 
@@ -308,26 +317,30 @@ The cserver can use this method to announce(/broadcast) any message to all Clien
 cserver.announce('Hum!');
 ```
 
-*************************************************
 <a name="EVT_ready"></a>
+<br />
+********************************************
 ### Event: 'ready'
 `function () { }`  
 Fired when cserver is ready.
 
-*************************************************
 <a name="EVT_error"></a>
+<br />
+********************************************
 ### Event: 'error'
 `function (err) { }`  
 Fired when there is an error occurs.
 
-*************************************************
 <a name="EVT_permitJoining"></a>
+<br />
+********************************************
 ### Event: 'permitJoining'
 `function (joinTimeLeft) { }`  
 Fired when cserver is allowing for devices to join the network, where `joinTimeLeft` is number of seconds left to allow devices to join the network. This event will be triggered at each tick of countdown.
 
-*************************************************
 <a name="EVT_ind"></a>
+<br />
+********************************************
 ### Event: 'ind'
 `function (msg) { }`  
 Fired when there is an incoming indication message. There are 5 types of indication including `'devIncoming'`, `'devLeaving'`, `'devUpdate'`, `'devStatus'`, and `'devNotify'`.  
@@ -435,6 +448,7 @@ Fired when there is an incoming indication message. There are 5 types of indicat
 This class provides you with methods to perform remote operations upon a registered Client Device. An instance of this class is denoted as `cnode` in this document. You can use `cserver.find()` with a clientName to find the registered cnode on cserver.  
 
 <a name="API_readReq"></a>
+<br />
 ### cnode.readReq(path[, callback])
 Remotely read an Object, an Object Instance, or a Resource from the Client Device.
 
@@ -502,8 +516,10 @@ cnode.readReq('/temperature/0/bar', function (err, rsp) {
     console.log(rsp);   // { status: '4.05', data: '_unreadable_' }
 });
 ```
-*************************************************
+
 <a name="API_discoverReq"></a>
+<br />
+********************************************
 ### cnode.discoverReq(path[, callback])
 Discover report settings of an Object, an Object Instance, or a Resource on the Client Device.  
 
@@ -567,8 +583,10 @@ cnode.discoverReq('/temperature/0/foo', function (err, rsp) {
     console.log(rsp);   // { status: '4.04' }
 });
 ```
-*************************************************
+
 <a name="API_writeReq"></a>
+<br />
+********************************************
 ### cnode.writeReq(path, data[, callback])
 Remotely write a data to an Object Instance or a Resource on the Client Device.
 
@@ -615,8 +633,10 @@ cnode.writeReq('/temperature/0/bar', 19, function (err, rsp) {
     console.log(rsp);   // { status: '4.05' }
 });
 ```
-*************************************************
+
 <a name="API_writeAttrsReq"></a>
+<br />
+********************************************
 ### cnode.writeAttrsReq(path, attrs[, callback])
 Configure the parameters of the report settings of an Object, an Object Instance, or a Resource.  
 
@@ -665,8 +685,10 @@ cnode.writeAttrsReq('/temperature/0/sensedValue', { foo: 0 }, function (err, rsp
     console.log(rsp);   // { status: '4.00' }
 });
 ```
-*************************************************
+
 <a name="API_executeReq"></a>
+<br />
+********************************************
 ### cnode.executeReq(path[, args][, callback])
 Invoke an executable Resource on the Client Device. An executable Resource is like a remote procedure call.  
 
@@ -709,8 +731,10 @@ cnode.executeReq('/temperature/0/bar', function (err, rsp) {
     console.log(rsp);   // { status: '4.05' }
 });
 ```
-*************************************************
+
 <a name="API_observeReq"></a>
+<br />
+********************************************
 ### cnode.observeReq(path[, callback])
 Start observing an Object Instance or a Resource on the Client Device. **coap-shepherd** don't support the observation on an Object at this moment.  
 
@@ -756,8 +780,10 @@ cnode.observeReq('/temperature/0/bar', function (err, rsp) {
     console.log(rsp);   // { status: '4.05' }
 });
 ```
-*************************************************
+
 <a name="API_cancelObserveReq"></a>
+<br />
+********************************************
 ### cnode.cancelObserveReq(path[, callback])
 Stop observing an Object Instance or a Resource on the Client Device. **coap-shepherd** don't support the observation on an Object at this moment.  
 
@@ -791,8 +817,10 @@ cnode.cancelObserveReq('/temperature/0/foo', function (err, rsp) {
     console.log(rsp);   // { status: '4.05' }
 });
 ```
-*************************************************
+
 <a name="API_pingReq"></a>
+<br />
+********************************************
 ### cnode.pingReq([callback])
 Ping the Client Device.  
 
@@ -820,8 +848,10 @@ cnode.pingReq(function (err, rsp) {
     console.log(rsp);   // { status: '2.05', data: 10 }
 });
 ```
-*************************************************
+
 <a name="API_dump"></a>
+<br />
+********************************************
 ### cnode.dump()
 Dump record of the Client Device.  
 
