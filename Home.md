@@ -1,10 +1,14 @@
 <a name="Overview"></a>
+<br />
+********************************************
 ## 1. Overview
 
 [**OMA Lightweight M2M**](http://technical.openmobilealliance.org/Technical/technical-information/release-program/current-releases/oma-lightweightm2m-v1-0) (LWM2M) is a resource constrained device management protocol relies on [**CoAP**](https://tools.ietf.org/html/rfc7252). And **CoAP** is an application layer protocol that allows devices to communicate with each other RESTfully over the Internet.  
  
 **coap-shepherd** and **coap-node** modules aim to provide a simple way to build and manage a **LWM2M** network.
-![coap-shepherd net](https://github.com/PeterEB/coap-shepherd/blob/master/doc/lwm2m_net.png)  
+
+![coap-shepherd net](https://raw.githubusercontent.com/PeterEB/documents/master/coap-shepherd/media/lwm2m_net.png)  
+
 ### LWM2M Server: coap-shepherd
 
 * It is a **LWM2M** Server application framework running on node.js.  
@@ -45,6 +49,8 @@ cnode.readReq('/temperature/0/5700', function (err, rsp) {
   
 
 <a name="Features"></a>
+<br />
+********************************************
 ## 2. Features
 
 * Constrained Application Protocol (CoAP)  
@@ -54,11 +60,15 @@ cnode.readReq('/temperature/0/5700', function (err, rsp) {
 * Client/server interaction through LWM2M-defined interfaces  
 
 <a name="Installation"></a>
+<br />
+********************************************
 ## 3. Installation
 
 > $ npm install coap-shepherd --save
 
 <a name="Usage"></a>
+<br />
+********************************************
 ## 4. Usage
 
 This example shows how to start a server and allow devices to join the network within 300 seconds after the server is ready:
@@ -78,6 +88,8 @@ cserver.start(function (err) {  // start the server
 ```
 
 <a name="APIs"></a>
+<br />
+********************************************
 ## 5. APIs and Events
 
 #### 1. CoapShepherd APIs
@@ -93,8 +105,10 @@ In this document, **cserver** denotes an instance of CoapShepherd class. **cserv
 * [cserver.remove()](#API_remove)
 * [cserver.announce()](#API_announce)
 * Events
-    * [ready](#EVT_ready), [permitJoining](#EVT_permitJoining)
+    * [ready](#EVT_ready)
+    * [permitJoining](#EVT_permitJoining)
     * [ind](#EVT_ind)
+     - devIncoming, devLeaving, devUpdate, devNotify, devStatus
     * [error](#EVT_error)
 
 #### 2. CoapNode APIs
@@ -111,6 +125,8 @@ CoapNode is the class to create software endpoints of the remote Client Devices 
 * [cnode.pingReq()](#API_pingReq)
 * [cnode.dump()](#API_dump)
 
+<a name="CoapShepherdClass"></a>
+<br />
 ********************************************
 ## CoapShepherd Class
 Server configuration is read from file `config.js` in the `lib` folder of this module.  
@@ -441,8 +457,9 @@ Fired when there is an incoming indication message. There are 5 types of indicat
         }
         ```
 
+<a name="CoapNodeClass"></a>
+<br />
 *************************************************
-
 ## CoapNode Class
 
 This class provides you with methods to perform remote operations upon a registered Client Device. An instance of this class is denoted as `cnode` in this document. You can use `cserver.find()` with a clientName to find the registered cnode on cserver.  
