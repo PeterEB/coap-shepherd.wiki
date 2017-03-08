@@ -94,21 +94,6 @@ cserver.start(function (err) {  // start the server
 Exposed by `require('coap-shepherd')`
 * This class brings you a LWM2M Server with network managing facilities. This document uses `cserver` to denote the instance of this class. Server configuration is read from file `config.js` in the `lib` folder of this module.  
 
-* [cserver.start()](#API_start)
-* [cserver.stop()](#API_stop)
-* [cserver.reset()](#API_reset)
-* [cserver.permitJoin()](#API_permitJoin)
-* [cserver.list()](#API_list)
-* [cserver.find()](#API_find)
-* [cserver.remove()](#API_remove)
-* [cserver.announce()](#API_announce)
-* Events
-    * [ready](#EVT_ready)
-    * [permitJoining](#EVT_permitJoining)
-    * [ind](#EVT_ind)
-     - devIncoming, devLeaving, devUpdate, devNotify, devStatus
-    * [error](#EVT_error)
-
 <a name="API_start"></a>
 <br />
 ********************************************
@@ -442,16 +427,6 @@ Fired when there is an incoming indication message. There are 5 types of indicat
 ## CoapNode Class
 * This class provides you with methods to perform remote operations upon a registered Client Device. This document uses `cserver` to denote the instance of this class. 
 * You can use `cserver.find()` with a clientName to find the registered `cnode` on `cserver`. You also can invoke methods on a `cnode` to operate the remote device.  
-
-* [cnode.readReq()](#API_readReq)
-* [cnode.discoverReq()](#API_discoverReq)
-* [cnode.writeReq()](#API_writeReq)
-* [cnode.writeAttrsReq()](#API_writeAttrsReq)
-* [cnode.executeReq()](#API_executeReq)
-* [cnode.observeReq()](#API_observeReq)
-* [cnode.cancelObserveReq()](#API_cancelObserveReq)
-* [cnode.pingReq()](#API_pingReq)
-* [cnode.dump()](#API_dump)
 
 <a name="API_readReq"></a>
 <br />
