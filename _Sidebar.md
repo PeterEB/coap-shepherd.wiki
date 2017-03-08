@@ -15,7 +15,7 @@
     * [cserver.remove()](#API_remove)
     * [cserver.announce()](#API_announce)
 
-*Events
+* Events
     * [ready](#EVT_ready)
     * [permitJoining](#EVT_permitJoining)
     * [ind](#EVT_ind)
