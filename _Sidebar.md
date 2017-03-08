@@ -4,8 +4,6 @@
 [**Features**](#Features)  
 [**Installation**](#Installation)  
 [**Usage**](#Usage)  
-[**APIs and Events**](#APIs)  
-
 [**CoapShepherd Class**](#CoapShepherdClass)
 * APIs
     * [cserver.start()](#API_start)
