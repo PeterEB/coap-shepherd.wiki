@@ -43,9 +43,6 @@ cnode.readReq('/temperature/0/5700', function (err, rsp) {
 * **Client** or **Client Device**: LWM2M Client (machine running with [coap-node](https://github.com/PeterEB/coap-node))  
 * **cserver**: instance of CoapShepherd Class  
 * **cnode**: instance of CoapNode Class  
-* **oid**: identifier of an _Object_  
-* **iid**: identifier of an _Object Instance_  
-* **rid**: identifier of a _Resource_  
   
 
 <a name="Features"></a>
@@ -71,26 +68,31 @@ cnode.readReq('/temperature/0/5700', function (err, rsp) {
 ********************************************
 ## 4. Usage
 
-This example shows how to start a server and allow devices to join the network within 300 seconds after the server is ready:
+This example shows how to start a server and allow devices to join the network within 180 seconds after the server is ready:
 
 ```js
 var cserver = require('coap-shepherd');
 
 cserver.on('ready', function () {
     console.log('Server is ready.');
-    cserver.permitJoin(300);    // allow devices to join the network within 300 secs
+
+    // when server is ready, allow devices to join the network within 180 secs
+    cserver.permitJoin(180);  
 });
 
 cserver.start(function (err) {  // start the server
     if (err)
         console.log(err);
 });
+
+// That's all to start a LWM2M server.
+// Now cserver is going to automatically tackle most of the network managing things.
 ```
 
 <a name="CoapShepherdClass"></a>
 <br />
 ********************************************
-## CoapShepherd Class
+## 5. CoapShepherd Class
 Exposed by `require('coap-shepherd')`
 * This class brings you a LWM2M Server with network managing facilities. This document uses `cserver` to denote the instance of this class. Server configuration is read from file `config.js` in the `lib` folder of this module.  
 
@@ -173,12 +175,12 @@ Allow or disallow devices to join the network.
 
 **Returns:**  
 
-* (none)
+* (_Boolea_n): `true` for a success, otherwise `false` if cserver is not enabled.
 
 **Examples:** 
 
 ```js
-cserver.permitJoin(300); 
+cserver.permitJoin(180);    // true 
 ```
 
 <a name="API_list"></a>
@@ -194,6 +196,19 @@ List records of the registered Client Devices.
 **Returns:**  
 
 * (_Array_): Information of Client Devices. 
+
+    |    Property   |  Type   |  Description                                                                |
+    |---------------|---------|-----------------------------------------------------------------------------|
+    |  clientName   | String  | Client name of the device.                                                  |
+    |  clientId     | String  | Client id of the device.                                                    |
+    |  lifetime     | Number  | Lifetime of the device.                                                     |
+    |  version      | String  | LWM2M version.                                                              |
+    |  ip           | String  | Ip address of the device.                                                   |
+    |  mac          | String  | Mac adderss of the device.                                                  |
+    |  port         | Number  | Port of the device.                                                         |
+    |  objList      | Object  | The list of Objects supported and Object Instances available on the device. |
+    |  observedList | Object  | The list of observing Object Instance or Resource on the device.            |
+    |  status       | String  | `'online'`, `'offline'`, or `'sleep'`                                       |
 
 **Examples:** 
 
@@ -213,7 +228,9 @@ console.log(cserver.list());
         objList: {
             '1': ['0'],
             '3303': ['0']
-        }
+        },
+        observedList: [ '/temperature/0/sensorValue' ],
+        status: 'online'
     }, { 
         clientName: 'node2',
         clientId: 2,
@@ -225,7 +242,9 @@ console.log(cserver.list());
         objList: {
             '1': ['0'],
             '3303': ['0']
-        }
+        },
+        observedList: [],
+        status: 'offline'
     }
 ] 
 */
@@ -264,7 +283,7 @@ Deregister and remove a cnode from cserver.
 **Arguments:**  
 
 1. `clientName` (_String_): Name of the Client Device to be removed.  
-2. `callback` (_Function_): `function (err) { }`. Get called after the removal is done.  
+2. `callback` (_Function_): `function (err, clientName) { }`. Get called after the removal is done. `clientName` is client name of the removed cnode.  
 
 **Returns:**  
 
@@ -273,7 +292,10 @@ Deregister and remove a cnode from cserver.
 **Examples:** 
 
 ```js
-cserver.remove('foo_name');
+cserver.remove('foo_name', function (err, clientName) {
+    if (!err)
+        console.log(clientName);
+});
 ```
 
 <a name="API_announce"></a>
@@ -426,7 +448,7 @@ Fired when there is an incoming indication message. There are 5 types of indicat
 *************************************************
 ## CoapNode Class
 * This class provides you with methods to perform remote operations upon a registered Client Device. This document uses `cserver` to denote the instance of this class. 
-* You can use `cserver.find()` with a clientName to find the registered `cnode` on `cserver`. You also can invoke methods on a `cnode` to operate the remote device.  
+* You can use `cserver.find()` with a clientName to find the registered `cnode` on `cserver`. And you can invoke methods on the `cnode` to operate the remote device.  
 
 <a name="API_readReq"></a>
 <br />
@@ -439,7 +461,7 @@ Remotely read an Object, an Object Instance, or a Resource from the Client Devic
 1. `path` (_String_): path of the allocated Object, Object Instance or Resource on the remote Client Device.
 2. `callback` (_Function_): `function (err, rsp) { }`. The `rsp` object has a status code to indicate whether the operation is successful.  
 
-    * `rsp.status` (_String_)  
+    * `rsp.status` (_String_): [Status code](#StatusCode) of the response. Possible status code is '2.05', '4.04', '4.05' and '4.08'.    
 
         | rsp.status | Status      | Description                               |
         |------------|-------------|-------------------------------------------|
@@ -510,7 +532,7 @@ Discover report settings of an Object, an Object Instance, or a Resource on the 
 1. `path` (_String_): path of the allocated Object, Object Instance, or Resource on the remote Client Device.  
 2. `callback` (_Function_): `function (err, rsp) { }`. The `rsp` object has a status code to indicate whether the operation is successful.  
 
-    * `rsp.status` (_String_)  
+    * `rsp.status` (_String_): [Status code](#StatusCode) of the response. Possible status code is '2.05', '4.04' and '4.08'.    
 
         | rsp.status | Status      | Description                                   |
         |------------|-------------|-----------------------------------------------|
@@ -578,15 +600,7 @@ Remotely write a data to an Object Instance or a Resource on the Client Device.
 2. `data` (_Depends_): data to write to the Object Instance or the Resource. If target is a Object Instance, then the `data` is an Object Instance containing the Resource values.
 3. `callback` (_Function_): `function (err, rsp) { }`. The `rsp` object has a status code to indicate whether the operation is successful.  
 
-    * `rsp.status` (_String_)  
-
-        | rsp.status | Status      | Description                                    |
-        |------------|-------------|------------------------------------------------|
-        | '2.04'     | Changed     | Write operation is completed successfully      |
-        | '4.00'     | Bad Request | The format of data to be written is different. |
-        | '4.04'     | Not Found   | Target is not found on the Client.             |
-        | '4.05'     | Not Allowed | Target is not allowed for Write operation.     |
-        | '4.08'     | Timeout     | No response from the Client in 60 secs.        |
+    * `rsp.status` (_String_): [Status code](#StatusCode) of the response. Possible status code is '2.04', '4.00', '4.04', '4.05' and '4.08'.  
 
 **Returns:**  
 
@@ -637,14 +651,7 @@ Configure the parameters of the report settings of an Object, an Object Instance
 
 3. `callback` (_Function_): `function (err, rsp) { }`. The `rsp` object has a status code to indicate whether the operation is successful.  
 
-    * `rsp.status` (_String_)  
-
-        | rsp.status | Status      | Description                                           |
-        |------------|-------------|-------------------------------------------------------|
-        | '2.04'     | Changed     | Write Attributes operation is completed successfully. |
-        | '4.00'     | Bad Request | Parameter of the attribute(s) can't be recognized.    |
-        | '4.04'     | Not Found   | Target is not found on the Client.                    |
-        | '4.08'     | Timeout     | No response from the Client in 60 secs.               |
+    * `rsp.status` (_String_): [Status code](#StatusCode) of the response. Possible status code is '2.04', '4.04', '4.05' and '4.08'.  
 
 **Returns:**  
 
@@ -680,15 +687,7 @@ Invoke an executable Resource on the Client Device. An executable Resource is li
 2. `args` (_Array_): arguments to the procedure.  
 3. `callback` (_Function_): `function (err, rsp) { }`. The `rsp` object has a status code to indicate whether the operation is successful.  
 
-    * `rsp.status` (_String_)  
-
-        | rsp.status   | Status      | Description                                                |
-        |--------------|-------------|------------------------------------------------------------|
-        | '2.04'       | Changed     | Execute operation is completed successfully.               |
-        | '4.00'       | Bad Request | Client doesn’t understand the argument in the payload.     |
-        | '4.04'       | Not Found   | Target is not found on the Client.                         |
-        | '4.05'       | Not Allowed | Target is not allowed for Execute operation.               |
-        | '4.08'       | Timeout     | No response from the Client in 60 secs.                    |
+    * `rsp.status` (_String_): [Status code](#StatusCode) of the response. Possible status code is '2.04', '4.00', '4.04', '4.05' and '4.08'.  
 
 **Returns:**  
 
@@ -730,16 +729,8 @@ Start observing an Object Instance or a Resource on the Client Device. **coap-sh
 1. `path` (_String_): path of the allocated Object Instance or Resource on the remote Client Device.
 2. `callback` (_Function_): `function (err, rsp) { }`. The `rsp` object has a status code to indicate whether the operation is successful.  
 
-    * `rsp.status` (_String_)  
-
-        | rsp.status   | Status      | Description                                  |
-        |--------------|-------------|----------------------------------------------|
-        | '2.05'       | Content     | Observe operation is completed successfully. |
-        | '4.04'       | Not Found   | The target is not found on the Client.       |
-        | '4.05'       | Not Allowed | Target is not allowed for Observe operation. |
-        | '4.08'       | Timeout     | No response from the Client in 60 secs.      |
-
-   * `rsp.data` (_Depends_): `data` can be the value of an Object Instance or a Resource. Note that when an unreadable Resource is observe, the returned value will be a string '\_unreadble\_'.
+    * `rsp.status` (_String_): [Status code](#StatusCode) of the response. Possible status code is '2.05', '4.04', '4.05' and '4.08'.  
+    * `rsp.data` (_Depends_): `data` can be the value of an Object Instance or a Resource. Note that when an unreadable Resource is observe, the returned value will be a string '\_unreadble\_'.
 
 **Returns:**  
 
@@ -774,14 +765,7 @@ Stop observing an Object Instance or a Resource on the Client Device. **coap-she
 1. `path` (_String_): path of the allocated Object Instance or Resource on the remote Client Device.  
 2. `callback` (_Function_): `function (err, rsp) { }`. The `rsp` object has a status code to indicate whether the operation is successful.  
 
-    * `rsp.status` (_String_)  
-
-        | rsp.status   | Status      | Description                                         |
-        |--------------|-------------|-----------------------------------------------------|
-        | '2.05'       | Content     | Observation is successfully cancelled.              |
-        | '4.04'       | Not Found   | The target is not found on the Client.              |
-        | '4.05'       | Not Allowed | The target has not yet been observed on the Client. |
-        | '4.08'       | Timeout     | No response from the Client in 60 secs.             |
+    * `rsp.status` (_String_): [Status code](#StatusCode) of the response. Possible status code is '2.05', '4.04', '4.05' and '4.08'.  
 
 **Returns:**  
 
@@ -810,13 +794,7 @@ Ping the Client Device.
 
 1. `callback` (_Function_): `function (err, rsp) { }`. The `rsp` object has a status code to indicate whether the operation is successful.  
 
-    * `rsp.status` (_String_)
-
-        | rsp.status | Status      | Description                               |
-        |------------|-------------|-------------------------------------------|
-        | '2.05'     | Content     | Ping operation is successful.             |
-        | '4.08'     | Timeout     | No response from the Client in 60 secs.   |
-
+    * `rsp.status` (_String_): [Status code](#StatusCode) of the response. Possible status code is '2.05' and '4.08'.
     * `rsp.data` (_Number_): The approximate round trip time in milliseconds.
 
 **Returns:**  
@@ -845,16 +823,18 @@ Dump record of the Client Device.
 
 * (_Object_): A data object of cnode record.
 
-    |   Property   |  Type   |  Description                                                                |
-    |--------------|---------|-----------------------------------------------------------------------------|
-    |  clientName  | String  | Client name of the device.                                                  |
-    |  ip          | String  | Ip address of the device.                                                   |
-    |  mac         | String  | Mac adderss of the device.                                                  |
-    |  port        | Number  | Port of the device.                                                         |
-    |  lifetime    | Number  | Lifetime of the device.                                                     |
-    |  version     | String  | LWM2M version.                                                              |
-    |  objList     | Object  | The list of Objects supported and Object Instances available on the device. |
-    |  so          | Object  | All of the Objects, Object Instances and Resources.                         |
+    |    Property   |  Type   |  Description                                                                |
+    |---------------|---------|-----------------------------------------------------------------------------|
+    |  clientName   | String  | Client name of the device.                                                  |
+    |  clientId     | String  | Client id of the device.                                                    |
+    |  lifetime     | Number  | Lifetime of the device.                                                     |
+    |  version      | String  | LWM2M version.                                                              |
+    |  ip           | String  | Ip address of the device.                                                   |
+    |  mac          | String  | Mac adderss of the device.                                                  |
+    |  port         | Number  | Port of the device.                                                         |
+    |  objList      | Object  | The list of Objects supported and Object Instances available on the device. |
+    |  observedList | Object  | The list of observing Object Instance or Resource on the device.            |
+    |  so           | Object  | All of the Objects, Object Instances and Resources.                         |
 
 **Examples:** 
 
@@ -874,6 +854,7 @@ console.log(cnode.dump());
         '1':['0'],
         '3303':['0']
     },
+    'observedList': [ '/temperature/0/sensorValue' ]
     'so': {
         'lwm2mServer': {
             '0': { 
@@ -892,3 +873,20 @@ console.log(cnode.dump());
 }
 */
 ```
+
+<a name="StatusCode"></a>
+<br />
+********************************************
+## 6. Status Code
+
+|  Code  | Status                | Description                                                                                                                                                                                |
+|--------|-----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| '2.00' | OK                    | Everything is fine                                                                                                                                                                         |
+| '2.04' | Changed               | The remote cnode accepted this writing request successfully                                                                                                                                |
+| '2.05' | Content               | The remote cnode accepted this reading request successfully                                                                                                                                |
+| '4.00' | Bad Request           | There is an unrecognized attribute/parameter within the request message                                                                                                                    |
+| '4.04' | Not Found             | The cnode is not found                                                                                                                                                                     |
+| '4.05' | Method Not Allowed    | If you are trying to change either `clientName` or `mac`, to read something unreadable, to write something unwritable, and execute something unexecutable, then you will get this response |
+| '4.08' | Timeout               | Request timeout                                                                                                                                                                            |
+| '5.00' | Internal Server Error | The remote cnode has some trouble                                                                                                                                                          |
+
