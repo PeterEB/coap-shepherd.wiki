@@ -33,3 +33,5 @@
     * [cnode.cancelObserveReq()](#API_cancelObserveReq)
     * [cnode.pingReq()](#API_pingReq)
     * [cnode.dump()](#API_dump)
+
+[**Status Code**](#StatusCode)
