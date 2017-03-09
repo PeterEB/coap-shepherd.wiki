@@ -37,7 +37,7 @@ cnode.readReq('/temperature/0/5700', function (err, rsp) {
 * You can find all pre-defined IPSO/OMA-LWM2M identifiers from [lwm2m-id](https://github.com/simenkid/lwm2m-id#5-table-of-identifiers) module. You are also welcome to use your own private identifiers in **coap-shepherd**.  
 * Here is the client-side module [**coap-node**](https://github.com/PeterEB/coap-node) that can help you with implementing a LWM2M client node. *coap-node* uses **IPSO** data model to well organize and define resources on a machine node.  
 
-</br>
+<br />
 
 #### Acronyms and Abbreviations
 
