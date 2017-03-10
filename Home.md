@@ -197,7 +197,7 @@ List records of the registered Client Devices.
 
 **Returns:**  
 
-* (_Array_): Information of Client Devices. 
+* (_Array_): Information of Client Devices. Each record in the array is an object with the properties shown in the following table.
 
     |    Property   |  Type   |  Description                                                                |
     |---------------|---------|-----------------------------------------------------------------------------|
@@ -319,6 +319,41 @@ The cserver can use this method to announce(/broadcast) any message to all Clien
 
 ```js
 cserver.announce('Hum!');
+```
+<a name="API_announce"></a>
+<br />
+********************************************
+### cserver.setIncomingDevPredicate(predicate)
+Set a predicate to handle registered Client Device and decide whether to allow them to join the network.
+
+**Arguments:**  
+
+1. `predicate ` (_Function_): `function (devInfo) {}`. Predicate function. It should return `true` or `false` to let cserver know whether or not to add the Client Device to the network. `devInfo` is an object with Client Device information shown in the following table.
+
+    |    Property   |  Type   |  Description                                                                |
+    |---------------|---------|-----------------------------------------------------------------------------|
+    |  clientName   | String  | Client name of the device.                                                  |
+    |  lifetime     | Number  | Lifetime of the device.                                                     |
+    |  version      | String  | LWM2M version.                                                              |
+    |  ip           | String  | Ip address of the device.                                                   |
+    |  mac          | String  | Mac adderss of the device.                                                  |
+    |  port         | Number  | Port of the device.                                                         |
+    |  objList      | Object  | The list of Objects supported and Object Instances available on the device. |
+
+**Returns:**  
+
+* (none)
+
+**Examples:** 
+
+```js
+cserver.setIncomingDevPredicate(function (devInfo) {
+    if (devInfo.version === 'v1.0.0') {
+        return true;
+    }
+
+    return false;
+});
 ```
 
 <a name="EVT_ready"></a>
