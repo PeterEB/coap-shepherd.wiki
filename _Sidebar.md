@@ -14,6 +14,7 @@
     * [cserver.find()](#API_find)
     * [cserver.remove()](#API_remove)
     * [cserver.announce()](#API_announce)
+    * [cserver.setIncomingDevPredicate()](#API_setIncomingDevPredicate)
 
 * Events
     * [ready](#EVT_ready)
