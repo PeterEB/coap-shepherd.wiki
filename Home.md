@@ -348,11 +348,11 @@ Set a predicate to handle registered Client Device and decide whether to allow t
 
 ```js
 cserver.setIncomingDevPredicate(function (devInfo) {
-    if (devInfo.version === 'v1.0.0') {
-        return true;
+    if (devInfo.ip === '192.168.10.21') {
+        return false;
     }
 
-    return false;
+    return true;
 });
 ```
 
