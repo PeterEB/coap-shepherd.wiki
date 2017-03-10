@@ -324,7 +324,7 @@ cserver.announce('Hum!');
 <br />
 ********************************************
 ### cserver.setIncomingDevPredicate(predicate)
-Set a predicate to handle registered Client Device and decide whether to allow them to join the network.
+Set a predicate to decide whether to register the Client Device to the network.
 
 **Arguments:**  
 
