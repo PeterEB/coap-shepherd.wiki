@@ -43,6 +43,7 @@ cnode.readReq('/temperature/0/5700', function (err, rsp) {
 
 * **Server**: LWM2M Server (server running with [coap-shepherd](https://github.com/PeterEB/coap-shepherd))  
 * **Client** or **Client Device**: LWM2M Client (machine running with [coap-node](https://github.com/PeterEB/coap-node))  
+* **Bootstrap Server**: LWM2M Bootstrap Server (bootstrap server running with [**lwm2m-bs-server**](https://github.com/PeterEB/lwm2m-bs-server))
 * **cserver**: instance of CoapShepherd Class  
 * **cnode**: instance of CoapNode Class  
   
