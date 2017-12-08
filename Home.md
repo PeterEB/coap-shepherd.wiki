@@ -97,7 +97,9 @@ cserver.start(function (err) {  // start the server
 ********************************************
 ## 5. CoapShepherd Class
 Exposed by `require('coap-shepherd')`
-* This class brings you a LWM2M Server with network managing facilities. This document uses `cserver` to denote the instance of this class. Server configuration is read from file `config.js` in the `lib` folder of this module.  
+* This class brings you a LWM2M Server with network managing facilities. This document uses `cserver` to denote the instance of this class. 
+* Server default port is 5683.
+* Server configuration is read from file `config.js` in the `lib` folder of this module.  
 
 <a name="API_start"></a>
 <br />
