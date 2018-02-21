@@ -328,7 +328,7 @@ cserver.announce('Hum!');
 <br />
 ********************************************
 ### cserver.acceptDevIncoming(predicate)
-cserver default accept all registered devices to join the network. If you only want to accept some devices. You can use this api to set a predicate function to decide whether to register the Client Device to join the network.
+**coap-shepherd** default accept all registered devices to join the network. If you only want to accept some devices. You can use this api to set a predicate function to decide whether to register the Client Device to join the network.
 
 **Arguments:**  
 
