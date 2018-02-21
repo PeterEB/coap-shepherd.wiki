@@ -324,7 +324,7 @@ The cserver can use this method to announce(/broadcast) any message to all Clien
 ```js
 cserver.announce('Hum!');
 ```
-<a name="API_setIncomingDevPredicate"></a>
+<a name="API_setAcceptDevIncoming"></a>
 <br />
 ********************************************
 ### cserver.setAcceptDevIncoming(predicate)
