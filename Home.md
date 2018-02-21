@@ -324,10 +324,10 @@ The cserver can use this method to announce(/broadcast) any message to all Clien
 ```js
 cserver.announce('Hum!');
 ```
-<a name="API_setAcceptDevIncoming"></a>
+<a name="API_acceptDevIncoming"></a>
 <br />
 ********************************************
-### cserver.setAcceptDevIncoming(predicate)
+### cserver.acceptDevIncoming(predicate)
 Set a predicate function to decide whether to register the Client Device to the network.
 
 **Arguments:**  
@@ -353,7 +353,7 @@ Set a predicate function to decide whether to register the Client Device to the 
 **Examples:** 
 
 ```js
-cserver.setAcceptDevIncoming(function (devInfo, callback) {
+cserver.acceptDevIncoming(function (devInfo, callback) {
     if (devInfo.ip === '192.168.10.21') {
         callback(null, false);   // Not accept dev incoming
     }
