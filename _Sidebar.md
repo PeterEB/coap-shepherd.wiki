@@ -14,7 +14,7 @@
     * [cserver.find()](#API_find)
     * [cserver.remove()](#API_remove)
     * [cserver.announce()](#API_announce)
-    * [cserver.setAcceptDevIncoming()](#API_setAcceptDevIncoming)
+    * [cserver.acceptDevIncoming()](#API_acceptDevIncoming)
 
 * Events
     * [ready](#EVT_ready)
