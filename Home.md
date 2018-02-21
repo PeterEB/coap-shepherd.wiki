@@ -328,13 +328,12 @@ cserver.announce('Hum!');
 <br />
 ********************************************
 ### cserver.acceptDevIncoming(predicate)
-Set a predicate function to decide whether to register the Client Device to the network.
+cserver default accept all registered devices to join the network. If you only want to accept some devices. You can use this api to set a predicate function to decide whether to register the Client Device to join the network.
 
 **Arguments:**  
 
 1. `predicate` (_Function_): `function (devInfo, callback) {}`. Predicate function. 
     * `devInfo`: An object with Client Device information shown in the following table.
-    * `callback`: `function (err, accept) {}` It should fill `true` or `false` to `accept` to let cserver know whether or not to add the Client Device to the network. 
 
     |    Property   |  Type   |  Description                                                                |
     |---------------|---------|-----------------------------------------------------------------------------|
@@ -345,6 +344,8 @@ Set a predicate function to decide whether to register the Client Device to the 
     |  mac          | String  | Mac adderss of the device.                                                  |
     |  port         | Number  | Port of the device.                                                         |
     |  objList      | Object  | The list of Objects supported and Object Instances available on the device. |
+
+    * `callback`: `function (err, accept) {}` It should fill `true` or `false` to `accept` to let cserver know whether or not to add the Client Device to the network. 
 
 **Returns:**  
 
