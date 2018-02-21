@@ -327,12 +327,14 @@ cserver.announce('Hum!');
 <a name="API_setIncomingDevPredicate"></a>
 <br />
 ********************************************
-### cserver.setIncomingDevPredicate(predicate)
-Set a predicate to decide whether to register the Client Device to the network.
+### cserver.setAcceptDevIncoming(predicate)
+Set a predicate function to decide whether to register the Client Device to the network.
 
 **Arguments:**  
 
-1. `predicate ` (_Function_): `function (devInfo) {}`. Predicate function. It should return `true` or `false` to let cserver know whether or not to add the Client Device to the network. `devInfo` is an object with Client Device information shown in the following table.
+1. `predicate` (_Function_): `function (devInfo, callback) {}`. Predicate function. 
+    * `devInfo`: An object with Client Device information shown in the following table.
+    * `callback`: `function (err, accept) {}` It should fill `true` or `false` to `accept` to let cserver know whether or not to add the Client Device to the network. 
 
     |    Property   |  Type   |  Description                                                                |
     |---------------|---------|-----------------------------------------------------------------------------|
@@ -351,12 +353,12 @@ Set a predicate to decide whether to register the Client Device to the network.
 **Examples:** 
 
 ```js
-cserver.setIncomingDevPredicate(function (devInfo) {
+cserver.setAcceptDevIncoming(function (devInfo, callback) {
     if (devInfo.ip === '192.168.10.21') {
-        return false;
+        callback(null, false);   // Not accept dev incoming
     }
 
-    return true;
+    callback(null, true);  // Accept dev incoming
 });
 ```
 
