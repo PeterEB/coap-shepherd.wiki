@@ -98,7 +98,9 @@ Or you can pass a config object as an argument to the CoapShepherd constructor a
 ```js
 var CoapShepherd = require('coap-shepherd').constructor;
 var cshepherd = new CoapShepherd({
+    connectionType: 'udp6',
     port: 5500,
+    hbTimeout: 45,
     defaultDbPath: __dirname + '/../lib/database/myShepherd.db'
 });
 ```
